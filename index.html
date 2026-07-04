@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI First Step - 프로토타입</title>
+  <!-- Google Fonts for a clean, modern Pretendard feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background container to center the mobile phone mockup -->
+  <div class="app-background">
+    
+    <!-- Presentation Banner on the side for desktop view -->
+    <div class="prototype-banner">
+      <div class="banner-badge">Figma Lo-Fi UI 시안 매핑</div>
+      <h1 class="banner-title">AI First Step</h1>
+      <p class="banner-subtitle">생성형 AI 초보자(30~50대)를 위한 모바일 학습 서비스 프로토타입</p>
+      <div class="banner-meta">
+        <div class="meta-item"><span class="meta-icon">🎨</span> Main Color: <strong>#4F8EF7</strong></div>
+        <div class="meta-item"><span class="meta-icon">📐</span> Button: <strong>Radius 16px</strong> / Card: <strong>Radius 20px</strong></div>
+        <div class="meta-item"><span class="meta-icon">♿</span> UX Solution: <strong>물리적 버튼화 / 음성 중심 UI</strong></div>
+      </div>
+    </div>
+    
+    <!-- iPhone Device Frame Mockup -->
+    <div class="iphone-frame">
+      <!-- Status bar simulation -->
+      <div class="iphone-status-bar">
+        <span class="time">09:41</span>
+        <div class="dynamic-island"></div>
+        <div class="icons">
+          <span class="signal">📶</span>
+          <span class="battery">🔋</span>
+        </div>
+      </div>
+
+      <!-- App Viewport Container (where screens are rendered) -->
+      <div class="app-viewport">
+        
+        <!-- Screen 1: Splash -->
+        <div id="screen-splash" class="screen-container active">
+          <div class="splash-header">
+            <!-- Sleek SVG Logo representing intelligence and growth -->
+            <div class="logo-wrapper">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="36" fill="url(#logo-grad)" />
+                <path d="M40 22C41.1 22 42 22.9 42 24V32H50C51.1 32 52 32.9 52 34C52 35.1 51.1 36 50 36H42V44H50C51.1 44 52 44.9 52 46C52 47.1 51.1 48 50 48H42V56C42 57.1 41.1 58 40 58C38.9 58 38 57.1 38 56V48H30C28.9 48 28 47.1 28 46C28 44.9 28.9 44 30 44H38V36H30C28.9 36 28 35.1 28 34C28 32.9 28.9 32 30 32H38V24C38 22.9 38.9 22 40 22Z" fill="white" />
+                <circle cx="40" cy="40" r="28" stroke="white" stroke-width="2" stroke-dasharray="6 4" opacity="0.6" />
+                <defs>
+                  <linearGradient id="logo-grad" x1="4" y1="4" x2="76" y2="76" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#76A5FF" />
+                    <stop offset="1" stop-color="#4F8EF7" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="splash-body">
+            <h1 class="splash-title">AI First Step</h1>
+            <p class="splash-subtitle">생성형 AI를 쉽게 시작해 보세요.</p>
+          </div>
+          
+          <div class="splash-footer">
+            <button id="btn-splash-start" class="btn-primary">시작하기</button>
+          </div>
+        </div>
+
+        <!-- Screen 2: Login -->
+        <div id="screen-login" class="screen-container">
+          <div class="login-header">
+            <h2 class="login-title">AI First Step</h2>
+            <p class="login-subtitle">반갑습니다! 학습을 시작해볼까요?</p>
+          </div>
+          
+          <div class="login-body">
+            <div class="input-group">
+              <label for="login-email" class="input-label">이메일</label>
+              <input type="email" id="login-email" class="form-input" placeholder="example@email.com">
+            </div>
+            
+            <div class="input-group">
+              <label for="login-password" class="input-label">비밀번호</label>
+              <input type="password" id="login-password" class="form-input" placeholder="비밀번호를 입력하세요">
+            </div>
+            
+            <button id="btn-login-submit" class="btn-primary">로그인</button>
+            <button id="btn-login-signup" class="btn-secondary">회원가입</button>
+          </div>
+          
+          <div class="login-footer">
+            <button id="btn-login-guest" class="btn-guest">로그인 없이 둘러보기</button>
+          </div>
+        </div>
+
+        <!-- Screen 3: Home -->
+        <div id="screen-home" class="screen-container">
+          <div class="home-header">
+            <span class="user-greeting">안녕하세요, 제이님 😊</span>
+            <h3 class="home-sub-greeting">오늘도 AI를 배워볼까요?</h3>
+          </div>
+          
+          <!-- Progress Card -->
+          <div class="home-card progress-card">
+            <div class="card-header">
+              <span class="card-label">학습 진행도</span>
+              <span class="progress-percent">30%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: 30%"></div>
+            </div>
+            <span class="progress-detail">총 4개의 강의 중 1개 완료</span>
+          </div>
+          
+          <!-- Recommended Question Card -->
+          <div id="card-recommend" class="home-card recommend-card">
+            <div class="card-badge">오늘의 추천 질문</div>
+            <p class="recommend-question">"생성형 AI란 무엇인가요?"</p>
+            <div class="recommend-action">
+              <span>질문하러 가기</span>
+              <span class="arrow">→</span>
+            </div>
+          </div>
+          
+          <!-- Main Menu -->
+          <div class="menu-section">
+            <h4 class="section-title">메인 메뉴</h4>
+            <div class="menu-grid">
+              <div id="menu-study" class="menu-card">
+                <span class="menu-icon">📚</span>
+                <div class="menu-info">
+                  <span class="menu-title">학습하기</span>
+                  <span class="menu-desc">단계별 AI 배우기</span>
+                </div>
+              </div>
+              
+              <div id="menu-ask" class="menu-card">
+                <span class="menu-icon">💬</span>
+                <div class="menu-info">
+                  <span class="menu-title">AI에게 질문하기</span>
+                  <span class="menu-desc">무엇이든 물어보세요</span>
+                </div>
+              </div>
+              
+              <div id="menu-review" class="menu-card">
+                <span class="menu-icon">📝</span>
+                <div class="menu-info">
+                  <span class="menu-title">복습하기</span>
+                  <span class="menu-desc">오늘 배운 것 체크</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 4: Study (학습하기) -->
+        <div id="screen-study" class="screen-container">
+          <div class="study-header">
+            <h2 class="study-title">학습하기</h2>
+            <p class="study-subtitle">한 단계씩 배우며 생성형 AI를 익혀봐요.</p>
+          </div>
+          
+          <div class="study-list">
+            <!-- Step 1 Card -->
+            <div class="study-card completed" data-step="1">
+              <div class="card-top">
+                <span class="step-num">1단계</span>
+                <span class="status-badge">완료</span>
+              </div>
+              <div class="card-mid">
+                <span class="step-icon">💡</span>
+                <div class="step-text">
+                  <h4 class="step-title">생성형 AI란?</h4>
+                  <p class="step-desc">AI의 정의와 작동 방식을 눈높이에 맞춰 설명합니다.</p>
+                </div>
+              </div>
+              <div class="card-bottom">
+                <button class="btn-step-action" data-step="1">다시보기</button>
+              </div>
+            </div>
+            
+            <!-- Step 2 Card -->
+            <div class="study-card active" data-step="2">
+              <div class="card-top">
+                <span class="step-num">2단계</span>
+                <span class="status-badge">진행 중</span>
+              </div>
+              <div class="card-mid">
+                <span class="step-icon">✍️</span>
+                <div class="step-text">
+                  <h4 class="step-title">좋은 질문 만들기</h4>
+                  <p class="step-desc">원하는 답을 정확히 얻어내는 프롬프트 기초 가이드.</p>
+                </div>
+              </div>
+              <div class="card-bottom">
+                <button class="btn-step-action primary" data-step="2">시작하기</button>
+              </div>
+            </div>
+            
+            <!-- Step 3 Card -->
+            <div class="study-card locked" data-step="3">
+              <div class="card-top">
+                <span class="step-num">3단계</span>
+                <span class="status-badge">대기</span>
+              </div>
+              <div class="card-mid">
+                <span class="step-icon">🔍</span>
+                <div class="step-text">
+                  <h4 class="step-title">AI 답변 이해하기</h4>
+                  <p class="step-desc">AI 답변의 신뢰도를 높이고 유용하게 검토하는 팁.</p>
+                </div>
+              </div>
+              <div class="card-bottom">
+                <button class="btn-step-action" data-step="3">시작하기</button>
+              </div>
+            </div>
+            
+            <!-- Step 4 Card -->
+            <div class="study-card locked" data-step="4">
+              <div class="card-top">
+                <span class="step-num">4단계</span>
+                <span class="status-badge">대기</span>
+              </div>
+              <div class="card-mid">
+                <span class="step-icon">🚀</span>
+                <div class="step-text">
+                  <h4 class="step-title">실습</h4>
+                  <p class="step-desc">배운 내용을 토대로 직접 첫 질문을 던져봅니다.</p>
+                </div>
+              </div>
+              <div class="card-bottom">
+                <button class="btn-step-action" data-step="4">시작하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 5: Question (질문하기) -->
+        <div id="screen-ask" class="screen-container">
+          <div class="ask-header">
+            <h2 class="ask-title">무엇을 도와드릴까요?</h2>
+            <p class="ask-subtitle">음성으로 말하거나 아래 추천 질문을 눌러보세요.</p>
+          </div>
+          
+          <div class="ask-body">
+            <!-- Text input and Voice control container -->
+            <div class="input-area-card">
+              <textarea id="ask-input" class="ask-textarea" placeholder="여기에 질문을 입력하거나 마이크를 눌러 말해보세요..."></textarea>
+              <div class="input-actions">
+                <button id="btn-mic" class="btn-mic" aria-label="음성 입력 시작">
+                  <!-- Mic SVG Icon -->
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14Z" fill="currentColor" />
+                    <path d="M19 10C19 9.45 18.55 9 18 9C17.45 9 17 9.45 17 10C17 12.82 14.4 15.1 11.5 14.9C9.07 14.73 7 12.53 7 10C7 9.45 6.55 9 6 9C5.45 9 5 9.45 5 10C5 13.41 7.49 16.3 10.78 16.88V20H9C8.45 20 8 20.45 8 21C8 21.55 8.45 22 9 22H15C15.55 22 16 21.55 16 21C16 20.45 15.55 20 15 20H13.22V16.88C16.51 16.3 19 13.41 19 10Z" fill="currentColor" />
+                  </svg>
+                </button>
+                <span class="mic-status-text">누르고 말하기</span>
+              </div>
+            </div>
+            
+            <!-- Preset Prompt Chips -->
+            <div class="presets-section">
+              <span class="presets-title">이런 질문은 어떠세요?</span>
+              <div class="presets-chips">
+                <button class="preset-chip" data-query="생성형 AI란 무엇인가요?">
+                  <span class="chip-emoji">💡</span> 생성형 AI란 무엇인가요?
+                </button>
+                <button class="preset-chip" data-query="자기소개 작성하기">
+                  <span class="chip-emoji">📝</span> 자기소개 작성하기
+                </button>
+                <button class="preset-chip" data-query="홍보 글 작성하기">
+                  <span class="chip-emoji">📢</span> 홍보 글 작성하기
+                </button>
+                <button class="preset-chip" data-query="회의록 요약하기">
+                  <span class="chip-emoji">💼</span> 회의록 요약하기
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="ask-footer">
+            <button id="btn-ask-submit" class="btn-primary">질문하기</button>
+          </div>
+        </div>
+
+        <!-- Screen 6: AI Answer (AI 답변) -->
+        <div id="screen-answer" class="screen-container">
+          <div class="answer-header">
+            <h2 class="answer-title">AI 답변 결과</h2>
+            <p class="answer-subtitle">AI가 작성한 쉽고 친절한 답변입니다.</p>
+          </div>
+          
+          <div class="answer-body">
+            <!-- Card 1: AI 답변 -->
+            <div class="answer-card info-card">
+              <div class="answer-card-header">
+                <span class="header-icon">🤖</span>
+                <h4 class="card-title">AI 답변</h4>
+              </div>
+              <p id="txt-ai-response" class="card-text">생성형 AI는 입력한 질문을 이해하고 새로운 글, 그림, 음악 등을 스스로 직접 만들어내는 기술입니다. 미리 작성된 답을 찾는 것이 아니라, 수많은 정보를 조합해 매번 새로운 답을 요리해 줍니다.</p>
+            </div>
+            
+            <!-- Card 2: 쉽게 설명하면 (비유적 풀이 구조) -->
+            <div class="answer-card analogy-card">
+              <div class="answer-card-header">
+                <span class="header-icon">😊</span>
+                <h4 class="card-title">쉽게 설명하면</h4>
+              </div>
+              <p class="card-text">기존의 인터넷 검색이 <strong>도서관에서 기존 책을 찾아주는 것</strong>이었다면, 생성형 AI는 <strong>내 고민을 듣고 즉석에서 나만을 위한 책을 써서 건네주는 것</strong>과 같습니다.</p>
+            </div>
+            
+            <!-- Card 3: 핵심 요약 (불렛 리스트) -->
+            <div class="answer-card summary-card">
+              <div class="answer-card-header">
+                <span class="header-icon">✔️</span>
+                <h4 class="card-title">핵심 요약</h4>
+              </div>
+              <ul class="summary-list">
+                <li>데이터를 복사하는 게 아닌, 실시간 학습 기반의 <strong>새로운 창작</strong>입니다.</li>
+                <li>질문(프롬프트)이 <strong>구체적이고 명확할수록</strong> 좋은 답변을 얻습니다.</li>
+                <li>때로는 그럴듯한 거짓말을 할 수 있으므로 <strong>중요한 내용은 확인</strong>해야 합니다.</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="answer-footer">
+            <button id="btn-answer-retry" class="btn-secondary">다시 질문하기</button>
+            <button id="btn-answer-save" class="btn-primary">복습 저장</button>
+          </div>
+        </div>
+
+        <!-- Screen 7: Review (복습) -->
+        <div id="screen-review" class="screen-container">
+          <div class="review-header">
+            <h2 class="review-title">복습하기</h2>
+            <p class="review-subtitle">오늘 배운 핵심 항목들을 점검해보세요.</p>
+          </div>
+          
+          <div class="review-body">
+            <!-- Progress Card -->
+            <div class="review-card progress-card-highlight">
+              <div class="progress-info-row">
+                <span class="progress-title-text">복습 완료율</span>
+                <span class="progress-percent-val">80%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: 80%"></div>
+              </div>
+              <p class="progress-motivation">참 잘하셨어요! 조금만 더 하면 오늘 과정이 끝납니다.</p>
+            </div>
+            
+            <!-- Checklist Card -->
+            <div class="review-card checklist-card">
+              <h4 class="card-title-checklist">오늘 학습한 내용</h4>
+              
+              <div class="checklist-items">
+                <!-- Item 1: Completed -->
+                <label class="checklist-item completed">
+                  <input type="checkbox" checked disabled class="hidden-checkbox">
+                  <span class="custom-checkbox">✓</span>
+                  <span class="item-text">첫 질문 작성해보기</span>
+                </label>
+                
+                <!-- Item 2: Completed -->
+                <label class="checklist-item completed">
+                  <input type="checkbox" checked disabled class="hidden-checkbox">
+                  <span class="custom-checkbox">✓</span>
+                  <span class="item-text">두 번째 질문 작성해보기</span>
+                </label>
+                
+                <!-- Item 3: Not Completed (or clickable) -->
+                <label class="checklist-item" id="item-review-practice">
+                  <input type="checkbox" class="hidden-checkbox" id="chk-practice">
+                  <span class="custom-checkbox"></span>
+                  <span class="item-text font-bold">실습 완료 확인하기</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="review-footer">
+            <button id="btn-review-continue" class="btn-primary">계속 학습하기</button>
+          </div>
+        </div>
+
+        <!-- Screen 8: My Page (마이페이지) -->
+        <div id="screen-mypage" class="screen-container">
+          <div class="mypage-header">
+            <h2 class="mypage-title">마이페이지</h2>
+          </div>
+          
+          <div class="mypage-body">
+            <!-- Profile Card -->
+            <div class="mypage-card profile-card">
+              <div class="avatar-circle">
+                <span class="avatar-emoji">😊</span>
+              </div>
+              <div class="profile-info">
+                <span class="profile-name">제이</span>
+                <span class="profile-email">jay.learns.ai@email.com</span>
+              </div>
+            </div>
+            
+            <!-- Growth Statistics Grid (게이미피케이션 정량 지표) -->
+            <div class="stats-section">
+              <span class="stats-title">나의 성장 기록</span>
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <span class="stat-emoji">💬</span>
+                  <span class="stat-value">42회</span>
+                  <span class="stat-label">질문 횟수</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-emoji">📚</span>
+                  <span class="stat-value">15회</span>
+                  <span class="stat-label">학습 횟수</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-emoji">📈</span>
+                  <span class="stat-value">30%</span>
+                  <span class="stat-label">학습 진행률</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Menu Options Card list -->
+            <div class="mypage-menu-list">
+              <div id="btn-edit-profile" class="mypage-menu-item">
+                <div class="menu-item-left">
+                  <span class="item-icon">⚙️</span>
+                  <span class="item-text">내 정보 수정</span>
+                </div>
+                <span class="arrow-right">→</span>
+              </div>
+              
+              <div id="btn-logout" class="mypage-menu-item logout-item">
+                <div class="menu-item-left">
+                  <span class="item-icon">🔓</span>
+                  <span class="item-text">로그아웃</span>
+                </div>
+                <span class="arrow-right">→</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Tab Bar (visible on core screens) -->
+        <nav id="bottom-tab-bar" class="bottom-tab-bar hidden">
+          <button class="tab-item active" data-target="home">
+            <span class="tab-icon">🏠</span>
+            <span class="tab-label">홈</span>
+          </button>
+          <button class="tab-item" data-target="study">
+            <span class="tab-icon">📚</span>
+            <span class="tab-label">학습</span>
+          </button>
+          <button class="tab-item" data-target="ask">
+            <span class="tab-icon">💬</span>
+            <span class="tab-label">질문</span>
+          </button>
+          <button class="tab-item" data-target="mypage">
+            <span class="tab-icon">👤</span>
+            <span class="tab-label">마이페이지</span>
+          </button>
+        </nav>
+
+      </div>
+
+      <!-- iPhone Home Indicator Bar -->
+      <div class="iphone-home-indicator"></div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
